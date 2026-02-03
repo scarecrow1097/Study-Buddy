@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studdy Buddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1 class="logo">Studdy Buddy</h1>
+        <nav class="nav">
+            <a href="#dashboard" class="nav-link active" data-target="dashboard">Dashboard</a>
+            <a href="#tasks" class="nav-link" data-target="tasks">Tasks</a>
+            <a href="#habits" class="nav-link" data-target="habits">Habits</a>
+            <a href="#resources" class="nav-link" data-target="resources">Resources</a>
+            <a href="#settings" class="nav-link" data-target="settings">Settings</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+            <div id="dashBoardStats">
+                <p>Total tasks: <span id="totalTasks">0</span></p>
+                <p>Active tasks: <span id="activeTasks">0</span></p>
+                <p>Completed tasks: <span id="completedTasks">0</span></p>
+                <p>Progress: <span id="progressPercent">0%</span></p>
+            </div>
+        </section>
+
+        <section id="tasks" class="page" style="display: none;">
+            <h2>Tasks</h2>
+
+            <form id="taskForm">
+                <div>
+                    <label for="taskTitle">Title *</label><br />
+                    <input type="text" id="taskTitle">
+                    <div id="titleError" class="error" style="display: none;"></div>
+                </div>
+
+                <div>
+                    <label for="taskDesc">Description</label>
+                    <textarea id="taskDesc" rows="3"></textarea>
+                </div>
+
+                <div>
+                    <label for="taskDueDate">Due Date *</label><br>
+                    <input type="date" id="taskDueDate">
+                    <div id="dateError" class="error" style="display: none;"></div>
+                </div>
+
+                <div>
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="taskCategory">Category</label>
+                    <input type="text" id="taskCategory" placeholder="e.g. web,math...">
+                </div>
+
+                <button type="submit" id="taskSubmitBtn">Add task</button>
+            </form>
+
+            <hr />
+            <div id="taskFilters">
+                <button data-filter="all">All</button>
+                <button data-filter="active">Active</button>
+                <button data-filter="completed">Completed</button>
+            </div>
+
+            <div id="tasksList"></div>
+        </section>
+
+        <section id="habits" class="page" style="display: none;">
+            <h2>Habits</h2>
+            <form id="habitForm">
+                <div>
+                    <label for="habitName">Habit name</label><br>
+                    <input type="text" id="habitName">
+                    <div id="habitNameError" class="error" style="display: none;"></div>
+                </div>
+
+                <div>
+                    <label for="habitGoal">Habit Goal (times per week)</label><br>
+                    <input type="number" id="habitGoal" min="1">
+                    <div id="habitGoalError" class="error" style="display:none;"></div>
+                </div>
+
+                <button type="submit" id="habitSubmitBtn">Add Habit</button>
+            </form>
+
+            <div id="habitsList"></div>
+        </section>
+
+        <section id="resources" class="page" style="display: none;">
+            <h2>Resources</h2>
+            <div>
+                <label for="resourceSearch">Search</label>
+                <input type="text" id="resourceSearch" placeholder="Search resources">
+
+                <label>
+                    <input type="checkbox" id="favOnly" />
+                    Show favorites only
+                </label>
+
+                <div id="resourcesList"></div>
+            </div>
+
+        </section>
+
+        <section id="settings" class="page" style="display: none;">
+            <h2>Settings/About</h2>
+            <div>
+                <label>
+                    <input type="checkbox" id="themeToggle">
+                    Dark mode
+                </label>
+            </div>
+            <button id="reset-btn">Reset all Data</button>
+        </section>
+    </main>
+    <script defer src="js/state.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script src="js/resources.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+/* ===== Base ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.page {
+  padding: 20px;
+}
+
+/* ===== Navigation ===== */
+nav {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+nav a, nav button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 8px 10px;
+}
+
+nav .active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ===== Forms ===== */
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+}
+
+input, select, textarea, button {
+  font-size: 16px;
+  padding: 10px;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ===== Cards ===== */
+.task-card,
+.habit-card,
+.resource-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.task-card button,
+.habit-card button,
+.resource-card button {
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+/* ===== Errors ===== */
+.error {
+  color: #b00020;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* ===== Filters ===== */
+#taskFilters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== Dashboard ===== */
+#dashboardStats {
+  max-width: 520px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+/* ===== Favorites highlight ===== */
+.resource-card.fav {
+  border-color: #999;
+}
+
+/* ===== Dark mode ===== */
+body.theme-dark {
+  background: #111;
+  color: #eee;
+}
+
+body.theme-dark nav {
+  border-bottom-color: #333;
+}
+
+body.theme-dark .task-card,
+body.theme-dark .habit-card,
+body.theme-dark .resource-card,
+body.theme-dark #dashboardStats {
+  background: #1b1b1b;
+  border-color: #333;
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+  background: #222;
+  color: #eee;
+  border: 1px solid #333;
+}
+
+body.theme-dark button {
+  background: #222;
+  color: #eee;
+  border: 1px solid #333;
+}
